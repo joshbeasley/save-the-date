@@ -39,7 +39,7 @@ Swap the `src` on the single `<img id="couple-photo">` element in `index.html` (
 ```
 
 Notes:
-- The image is shown with `object-fit: cover` inside a fixed portrait aperture; adjust the inline `object-position` style on the same tag to change the crop focus (currently `50% 32%`, weighted toward the top since the source photo is landscape and the couple's faces sit in the upper portion).
+- The image is shown with `object-fit: cover` inside a fixed portrait aperture; adjust the inline `object-position` style on the same tag to change the crop focus (currently `50% 50%` — `couple-photo.jpg` is pre-cropped to the aperture's 272×314 proportions with the couple centered, so nothing further is cut off).
 - A `grayscale(100%) contrast(1.05)` filter is applied in `styles.css` (`.photo-img`), so a full-color photo will automatically render in the poster's monochrome style — no layout changes needed.
 - The `onerror` handler on the tag falls back to `assets/photo-placeholder.svg` automatically if the photo fails to load, so the poster never shows a broken-image icon.
 - `assets/photo-1.jpg` and `assets/photo-2.jpg` are real photos left over from an earlier design iteration; they are no longer referenced anywhere and can be deleted or reused as you like.
@@ -61,7 +61,7 @@ Both are driven from `script.js`, in the second IIFE at the bottom of the file (
 
 ## Link previews (texting/sharing the URL)
 
-When the link is pasted into iMessage, SMS, Slack, etc., the preview card comes from the Open Graph tags in `index.html`'s `<head>` (`og:title`, `og:description`, `og:image`, `og:url`) plus the matching `twitter:*` tags. `og-image.jpg` is a real 1200×630 image generated from the site's own photo and fonts — if the couple photo or names ever change, regenerate it to match (any 1200×630 image works; exact proportions matter more than the method). `tools/og-image-template.html` is the editable source for that image (not part of the live site) — it has the exact regeneration command in a comment at the top.
+When the link is pasted into iMessage, SMS, Slack, etc., the preview card comes from the Open Graph tags in `index.html`'s `<head>` (`og:title`, `og:description`, `og:image`, `og:url`) plus the matching `twitter:*` tags. `og-image.jpg` is a real 1200×630 image generated from a separate landscape photo (`assets/og-photo.jpg`, pre-cropped to 1200×630 with the couple centered) and the site's fonts — if the couple photo or names ever change, regenerate it to match (any 1200×630 image works; exact proportions matter more than the method). `tools/og-image-template.html` is the editable source for that image (not part of the live site) — it has the exact regeneration command in a comment at the top.
 
 Two things that can make a preview not show up even when the tags are correct:
 - **The page has to be live** at the URL being shared — most apps' preview crawlers fetch the real page over the internet, so this won't work against `localhost`.
@@ -95,6 +95,7 @@ This repo's existing Pages setup is unchanged:
     │   ├── playfair-display-latin-700.woff2  location line + join-section typeface
     │   └── roboto-slab-latin.woff2      date/time + countdown numerals
     ├── couple-photo.jpg              real photo shown in the poster — see above to replace
+    ├── og-photo.jpg                  landscape photo behind the link-preview text (source for og-image.jpg)
     ├── paper-texture-photo.jpg       crinkled-paper background photo (tinted ivory via CSS multiply blend)
     ├── paper-grain.svg               fine grain overlay (photo frame + name strip)
     ├── photo-placeholder.svg         fallback shown if couple-photo.jpg fails to load
